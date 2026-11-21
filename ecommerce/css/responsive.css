@@ -1,0 +1,26 @@
+/* Additional responsive overrides are kept in this module for easy customization. */
+.details-gallery { min-width: 0; }
+.details-main-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 380px;
+  object-fit: contain;
+}
+.details-info { min-width: 0; overflow-wrap: anywhere; }
+.wishlist-icon { display: block; width: 20px; height: 20px; margin: auto; }
+.wishlist-icon path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wishlist-btn.active .wishlist-icon path { fill: currentColor; }
+
+@media (max-width: 760px) {
+  .topbar-inner { width: 98%; }
+  .search-wrap { min-width: 0; }
+  .category-bar-inner { width: 100%; }
+  .catalog-layout { width: 100%; }
+  .filters { margin: 8px; }
+  .details-layout { width: 100%; }
+  .details-main-image { height: 300px; }
+  .profile-layout { width: 100%; }
+  .checkout-layout { width: 100%; }
+  .footer-grid { width: 96%; }
+}

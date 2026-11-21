@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SuperMart - Online Shopping</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css"></head><body>
+<header class="topbar"><div class="container topbar-inner"><button class="menu-button" id="menuButton">☰</button><a class="brand" href="index.html"><strong>SuperMart</strong><em>Explore Plus</em></a><form class="search-wrap" action="products.html"><input data-global-search name="q" type="search" placeholder="Search for products, brands and more" aria-label="Search"><button type="submit">⌕</button></form><div class="top-actions"><a class="login-link" href="login.html">Login</a><a class="seller-link" href="admin.html">Become a Seller</a><a class="more-link" href="profile.html">More</a><button class="cart-top" id="cartButton">Cart <span class="cart-badge" data-cart-count>0</span></button></div></div></header>
+<nav class="category-bar" id="mainNav"><div class="container category-bar-inner">
+<a class="category-item" href="category.html?category=Grocery"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=200&q=80" alt="">Grocery</a><a class="category-item" href="category.html?category=Mobiles%20%26%20Tablets"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=200&q=80" alt="">Mobiles</a><a class="category-item" href="category.html?category=Men's%20Fashion"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=200&q=80" alt="">Fashion</a><a class="category-item" href="category.html?category=Electronics"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=200&q=80" alt="">Electronics</a><a class="category-item" href="category.html?category=Furniture"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=200&q=80" alt="">Furniture</a>
+</div></nav>
+<main><section class="hero-slider container" id="heroSlider"><img class="hero-slide active" src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=1600&q=88" alt="Special offer"><img class="hero-slide" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=88" alt="Fashion sale"><img class="hero-slide" src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1600&q=88" alt="Electronics sale"><button class="slider-btn prev" id="prevSlide">‹</button><button class="slider-btn next" id="nextSlide">›</button><div class="slider-dots" id="sliderDots"></div></section>
+<section class="product-section container"><div class="section-header"><h2>Best of Footwear</h2><a class="view-all" href="category.html?category=Footwear">VIEW ALL</a></div><div class="product-row" id="electronicsRow"></div></section>
+<section class="product-section container"><div class="section-header"><h2>Top Deals</h2><a class="view-all" href="products.html">VIEW ALL</a></div><div class="product-row" id="dealsRow"></div></section>
+<section class="product-section container"><div class="section-header"><h2>Electronics</h2><a class="view-all" href="category.html?category=Electronics">VIEW ALL</a></div><div class="product-row" id="electronicsNewRow"></div></section>
+<section class="product-section container"><div class="section-header"><h2>Fashion Trends</h2><a class="view-all" href="category.html?category=Men's%20Fashion">VIEW ALL</a></div><div class="product-row" id="fashionRow"></div></section>
+<section class="product-section container"><div class="section-header"><h2>Bags & Accessories</h2><a class="view-all" href="category.html?category=Bags%20%26%20Accessories">VIEW ALL</a></div><div class="product-row" id="homeRow"></div></section>
+<section class="product-section container"><div class="section-header"><h2>Popular Mobiles</h2><a class="view-all" href="category.html?category=Mobiles%20%26%20Tablets">VIEW ALL</a></div><div class="product-row" id="mobileElectronicsRow"></div></section>
+<section class="product-section container"><div class="section-header"><h2>Furniture</h2><a class="view-all" href="category.html?category=Furniture">VIEW ALL</a></div><div class="product-row" id="homeFurnitureRow"></div></section>
+<section class="product-section container"><div class="section-header"><h2>Grocery Essentials</h2><a class="view-all" href="category.html?category=Grocery">VIEW ALL</a></div><div class="product-row" id="groceryBabyRow"></div></section>
+<section class="product-section container"><div class="section-header"><h2>Recommended for You</h2><a class="view-all" href="products.html">VIEW ALL</a></div><div class="product-row" id="recommendedRow"></div></section></main>
+<footer class="footer"><div class="container footer-grid"><div class="footer-brand"><strong>SuperMart</strong><p>Smart shopping, every day.</p></div><div><h3>About</h3><a href="index.html">About Us</a><a href="index.html">Careers</a><a href="index.html">Stories</a></div><div><h3>Help</h3><a href="profile.html">My Account</a><a href="orders.html">Track Order</a><a href="cart.html">Cart</a></div><div><h3>Policy</h3><a href="#">Returns</a><a href="#">Terms of Use</a><a href="#">Privacy</a></div><div><h3>Social</h3><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">YouTube</a></div></div></footer>
+<aside class="cart-drawer" id="cartDrawer"><div class="drawer-header"><h2>My Cart</h2><button id="closeCart">×</button></div><div class="cart-items" id="cartItems"></div><div class="drawer-footer"><div class="subtotal-row"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div><a class="primary-btn" href="checkout.html">Place Order</a></div></aside><div class="page-overlay" id="pageOverlay"></div>
+<script src="js/products.js"></script><script src="js/script.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+  const feet=ShopData.products.filter(p=>p.category==="Footwear");
+  const mobileElectronics=ShopData.products.filter(p=>p.category==="Mobiles & Tablets"||p.category==="Electronics");
+  const furniture=ShopData.products.filter(p=>p.category==="Furniture");
+  const groceryBaby=ShopData.products.filter(p=>p.category==="Grocery");
+  const fashion=ShopData.products.filter(p=>p.category.includes("Fashion"));
+  document.getElementById("electronicsRow").innerHTML=feet.slice(0,6).map(productCard).join("");
+  document.getElementById("dealsRow").innerHTML=[...ShopData.products].sort((a,b)=>b.discount-a.discount).slice(0,6).map(productCard).join("");
+  document.getElementById("electronicsNewRow").innerHTML=ShopData.products.filter(p=>p.category==="Electronics").sort((a,b)=>b.popularity-a.popularity).slice(0,6).map(productCard).join("");
+  document.getElementById("fashionRow").innerHTML=fashion.sort((a,b)=>b.popularity-a.popularity).slice(0,6).map(productCard).join("");
+  document.getElementById("homeRow").innerHTML=ShopData.products.filter(p=>p.category==="Bags & Accessories").slice(0,6).map(productCard).join("");
+  document.getElementById("mobileElectronicsRow").innerHTML=mobileElectronics.filter(p=>p.category==="Mobiles & Tablets").sort((a,b)=>b.popularity-a.popularity).slice(0,6).map(productCard).join("");
+  document.getElementById("homeFurnitureRow").innerHTML=furniture.slice(0,6).map(productCard).join("");
+  document.getElementById("groceryBabyRow").innerHTML=groceryBaby.map(productCard).join("");
+  document.getElementById("recommendedRow").innerHTML=[...ShopData.products].sort((a,b)=>b.popularity-a.popularity).slice(0,6).map(productCard).join("");
+
+  let slide=0;
+  const slides=[...document.querySelectorAll(".hero-slide")];
+  const dots=document.getElementById("sliderDots");
+  dots.innerHTML=slides.map((_,i)=>`<button class="${i===0?"active":""}" data-dot="${i}"></button>`).join("");
+  function show(n){slide=(n+slides.length)%slides.length;slides.forEach((x,i)=>x.classList.toggle("active",i===slide));dots.querySelectorAll("button").forEach((x,i)=>x.classList.toggle("active",i===slide))}
+  document.getElementById("prevSlide").onclick=()=>show(slide-1);
+  document.getElementById("nextSlide").onclick=()=>show(slide+1);
+  dots.addEventListener("click",e=>{if(e.target.dataset.dot)show(+e.target.dataset.dot)});
+  setInterval(()=>show(slide+1),5000);
+});
+</script>
+</body>
+</html>
