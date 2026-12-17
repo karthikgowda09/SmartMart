@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Product Details - SuperMart</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css"></head><body>
-<header class="topbar"><div class="container topbar-inner"><a class="brand" href="index.html"><strong>SuperMart</strong><em>Explore Plus</em></a><form class="search-wrap" action="products.html"><input name="q" type="search" placeholder="Search for products"></form><div class="top-actions"><a class="login-link" href="login.html">Login</a><button class="cart-top" id="cartButton">Cart <span class="cart-badge" data-cart-count>0</span></button></div></div></header>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Product Details - Smart Mart</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css"></head><body>
+<header class="topbar"><div class="container topbar-inner"><a class="brand" href="index.html"><strong>Smart Mart</strong><em>Explore Plus</em></a><form class="search-wrap" action="products.html"><input name="q" type="search" placeholder="Search for products"></form><div class="top-actions"><a class="login-link" href="login.html">Login</a><button class="cart-top" id="cartButton">Cart <span class="cart-badge" data-cart-count>0</span></button></div></div></header>
 <main class="container details-layout" id="detailsLayout"></main><section class="container similar-section"><div class="section-header"><h2>Similar Products</h2></div><div class="product-row" id="similarGrid"></div></section>
 <aside class="cart-drawer" id="cartDrawer"><div class="drawer-header"><h2>My Cart</h2><button id="closeCart">×</button></div><div class="cart-items" id="cartItems"></div><div class="drawer-footer"><div class="subtotal-row"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div><a class="primary-btn" href="checkout.html">Place Order</a></div></aside><div class="page-overlay" id="pageOverlay"></div>
 <script src="js/products.js"></script><script src="js/script.js"></script><script>
@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   let viewed=JSON.parse(localStorage.getItem("marketRecentlyViewed")||"[]");
   viewed=[p.id,...viewed.filter(x=>x!==p.id)].slice(0,10);
   localStorage.setItem("marketRecentlyViewed",JSON.stringify(viewed));
-  document.title=p.name+" - SuperMart";
+  document.title=p.name+" - Smart Mart";
   document.getElementById("detailsLayout").innerHTML=`
     <div class="details-gallery">
       <img class="details-main-image" id="mainProductImage" src="${p.images[0]}" alt="${p.name}">
@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       <div class="brand-name">${p.brand}</div><h1>${p.name}</h1>
       <div class="rating-row"><span class="rating">${p.rating} ★</span><span>${p.popularity*23} Ratings</span></div>
       <div class="details-price"><strong>${formatPrice(p.price)}</strong><del>${formatPrice(p.originalPrice)}</del><span>${p.discount}% off</span></div>
-      <h3>Available offers</h3><ul class="offer-list"><li><strong>Bank Offer</strong> Extra ₹500 off with SuperMart cards</li><li><strong>Special Price</strong> Get extra ₹${p.originalPrice-p.price} off</li><li><strong>Partner Offer</strong> Sign up for exclusive rewards</li></ul>
+      <h3>Available offers</h3><ul class="offer-list"><li><strong>Bank Offer</strong> Extra ₹500 off with Smart Mart cards</li><li><strong>Special Price</strong> Get extra ₹${p.originalPrice-p.price} off</li><li><strong>Partner Offer</strong> Sign up for exclusive rewards</li></ul>
       <p>${p.description}</p><div class="pin-check"><input id="pinInput" inputmode="numeric" maxlength="6" placeholder="Enter delivery PIN code"><button id="pinCheck">Check</button></div><p id="pinResult"></p>
       <label>Quantity <input id="detailQty" type="number" min="1" max="${p.stock}" value="1" style="width:70px;height:38px;margin-left:8px"></label>
       <h3>Specifications</h3><table class="spec-table">${Object.entries(p.specs).map(([k,v])=>`<tr><td style="color:#777;width:35%">${k}</td><td>${v}</td></tr>`).join("")}</table>
